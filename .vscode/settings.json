@@ -1,0 +1,9 @@
+{
+  "editor.inlineSuggest.enabled": false,
+  "chat.agent.enabled": false,
+  "chat.mcp.access": "none",
+  "chat.allowAnonymousAccess": false,
+  "chat.disableAIFeatures": true,
+  "chat.detectParticipant.enabled": false,
+  "chat.commandCenter.enabled": false
+}
