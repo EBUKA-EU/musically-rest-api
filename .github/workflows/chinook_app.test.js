@@ -92,7 +92,6 @@ describe('GET /api/albums/:id/tracks - Retrieve all tracks for an album', () => 
         const testEndpoint = endpoint.replace('..albumId..', albumId);
         const response = await request(app).get(testEndpoint);
         if (response.status === 404) {
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -132,7 +131,6 @@ describe('GET /api/tracks/:id - Retrieve a track by id', () => {
         const testEndpoint = endpoint.replace('..id..', trackId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -166,7 +164,6 @@ describe('DELETE /api/tracks/:id - Delete a track by id', () => {
         const testEndpoint = endpoint.replace('..id..', idToTest);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -227,7 +224,6 @@ describe('PATCH /api/tracks/:id - Update a track', () => {
 
         const response = await request(app).patch(testEndpoint).send(fullTrackDataPayload);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -295,7 +291,6 @@ describe('GET /api/artists/:id/albums - Retrieve all albums for an artist', () =
         const testEndpoint = endpoint.replace('..artistId..', artistId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -340,7 +335,6 @@ describe('GET /api/albums/:id - Retrieve an album by id', () => {
         const testEndpoint = endpoint.replace('..albumId..', albumId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -374,7 +368,6 @@ describe('DELETE /api/albums/:id - Delete an album by id', () => {
         const testEndpoint = endpoint.replace('..albumId..', idToTest);
         const response = await request(app).delete(testEndpoint);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -432,7 +425,6 @@ describe('PATCH /api/albums/:id - Update an album', () => {
 
         const response = await request(app).patch(testEndpoint).send(fullAlbumDataPayload);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -540,7 +532,6 @@ describe('GET /api/artists/:id - Retrieve an artist by id', () => {
         const testEndpoint = endpoint.replace('..artistId..', artistId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -572,7 +563,6 @@ describe('DELETE /api/artists/:id - Delete an artist by id', () => {
         const testEndpoint = endpoint.replace('..artistId..', idToTest);
         const response = await request(app).delete(testEndpoint);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
@@ -621,7 +611,6 @@ describe('PATCH /api/artists/:id - Update an artist', () => {
         }
         const response = await request(app).patch(testEndpoint).send(updatePayload);
         if(response.status === 404){
-            console.warn('Endpoint not yet implemented. Skipping tests.');
             throw new Error('Endpoint not yet implemented');
         }
     });
