@@ -86,14 +86,14 @@ afterAll((done) => {
 describe('GET /api/albums/:id/tracks - Retrieve all tracks for an album', () => {
     const endpoint = '/api/albums/..albumId../tracks';
     const albumId = 207;
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
         const testEndpoint = endpoint.replace('..albumId..', albumId);
         const response = await request(app).get(testEndpoint);
-        if(response.status === 404){
-            endpointExists = false;
+        if (response.status === 404) {
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
     
@@ -113,7 +113,7 @@ describe('GET /api/albums/:id/tracks - Retrieve all tracks for an album', () => 
         });
     });
 
-    (endpointExists ? it : it.skip)('should return 404 when album id does not exist in db', async () => {
+    it('should return 404 when album id does not exist in db', async () => {
         const nonExistentAlbumId = 9999;
         const testEndpoint = endpoint.replace('..albumId..', nonExistentAlbumId);
         let response = await request(app).get(testEndpoint);
@@ -126,14 +126,14 @@ describe('GET /api/albums/:id/tracks - Retrieve all tracks for an album', () => 
 describe('GET /api/tracks/:id - Retrieve a track by id', () => {
     const endpoint = '/api/tracks/..id..';
     const trackId = 100;
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
         const testEndpoint = endpoint.replace('..id..', trackId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
       
@@ -148,8 +148,7 @@ describe('GET /api/tracks/:id - Retrieve a track by id', () => {
         expect(response.body.MediaTypeId).not.toBeUndefined()
     });
 
-    // run additional tests
-    (endpointExists ? it : it.skip)('should return 404 when a track is not found', async () => {
+    it('should return 404 when a track is not found', async () => {
         const nonExistentTrackId = 9999;
         const testEndpoint = endpoint.replace('..id..', nonExistentTrackId);
         let response = await request(app).get(testEndpoint);
@@ -160,7 +159,6 @@ describe('GET /api/tracks/:id - Retrieve a track by id', () => {
 //DELETE SINGLE TRACK BY ID
 describe('DELETE /api/tracks/:id - Delete a track by id', () => {
     const endpoint = '/api/tracks/..id..';
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
@@ -168,7 +166,8 @@ describe('DELETE /api/tracks/:id - Delete a track by id', () => {
         const testEndpoint = endpoint.replace('..id..', idToTest);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
 
@@ -180,7 +179,7 @@ describe('DELETE /api/tracks/:id - Delete a track by id', () => {
         expect(response.status).toBe(204);
     });
 
-    (endpointExists ? it : it.skip)('should return 404 when attempting to delete a track that doesn\'t exist', async () => {
+    it('should return 404 when attempting to delete a track that doesn\'t exist', async () => {
         const nonExistentTrackId = 9999;
         const testEndpoint = endpoint.replace('..id..', nonExistentTrackId);
         let response = await request(app).delete(testEndpoint);
@@ -213,8 +212,6 @@ describe('POST /api/tracks - Create a new track', () => {
 describe('PATCH /api/tracks/:id - Update a track', () => {
     const trackIdToUpdate = 112; // Long Tall Sally
     const endpoint = `/api/tracks/..id..`;
-    let endpointExists = true;
-
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
@@ -230,7 +227,8 @@ describe('PATCH /api/tracks/:id - Update a track', () => {
 
         const response = await request(app).patch(testEndpoint).send(fullTrackDataPayload);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
 
@@ -267,8 +265,7 @@ describe('PATCH /api/tracks/:id - Update a track', () => {
         expect(response.status).toBe(200);
     });
 
-    //run additional tests if endpoint exists if endpoint exists
-    (endpointExists ? it : it.skip)('should return 404 when attempting to update a track that doesn\'t exist', async () => {
+    it('should return 404 when attempting to update a track that doesn\'t exist', async () => {
         const nonExistentTrackId = 9999;
         const testEndpoint = endpoint.replace('..id..', nonExistentTrackId);
 
@@ -292,14 +289,14 @@ describe('PATCH /api/tracks/:id - Update a track', () => {
 describe('GET /api/artists/:id/albums - Retrieve all albums for an artist', () => {
     const artistId = 90 ; //Iron Maiden
     const endpoint = `/api/artists/..artistId../albums`;
-    let endpointExists = true;
     
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
         const testEndpoint = endpoint.replace('..artistId..', artistId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
 
@@ -325,8 +322,7 @@ describe('GET /api/artists/:id/albums - Retrieve all albums for an artist', () =
         });
     });
 
-    //run additional tests if endpoint exists
-    (endpointExists ? it : it.skip)('should return 404 when a specified artist id does not exist', async () => {
+    it('should return 404 when a specified artist id does not exist', async () => {
         const nonExistentArtistId = 9999; // Assuming this ID does not exist in the database
         const testEndpoint = endpoint.replace('..artistId..', nonExistentArtistId);
         let response = await request(app).get(testEndpoint);
@@ -338,14 +334,14 @@ describe('GET /api/artists/:id/albums - Retrieve all albums for an artist', () =
 describe('GET /api/albums/:id - Retrieve an album by id', () => {
     const albumId = 244; // Van Halen
     const endpoint = `/api/albums/..albumId..`;
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
         const testEndpoint = endpoint.replace('..albumId..', albumId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
 
@@ -360,8 +356,7 @@ describe('GET /api/albums/:id - Retrieve an album by id', () => {
         expect(response.body.ReleaseYear).not.toBeUndefined()
     });
 
-    // run additional tests
-    (endpointExists ? it : it.skip)('should return 404 when a specified album record does not exist', async () => {
+    it('should return 404 when a specified album record does not exist', async () => {
         const albumId = 9999; // Assuming this ID does not exist in the database
         const testEndpoint = endpoint.replace('..albumId..', albumId);
         let response = await request(app).get(testEndpoint);
@@ -372,7 +367,6 @@ describe('GET /api/albums/:id - Retrieve an album by id', () => {
 //DELETE SINGLE ALBUM BY ID
 describe('DELETE /api/albums/:id - Delete an album by id', () => {
     const endpoint = '/api/albums/..albumId..';
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
@@ -380,7 +374,8 @@ describe('DELETE /api/albums/:id - Delete an album by id', () => {
         const testEndpoint = endpoint.replace('..albumId..', idToTest);
         const response = await request(app).delete(testEndpoint);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
   
@@ -393,8 +388,7 @@ describe('DELETE /api/albums/:id - Delete an album by id', () => {
         expect(response.status).toBe(204);
     });
 
-    // run additional tests
-    (endpointExists ? it : it.skip)('should return 404 when attempting to delete an album that doesn\'t exist', async () => {
+    it('should return 404 when attempting to delete an album that doesn\'t exist', async () => {
         const nonExistentAlbumId = 9999;
         const testEndpoint = endpoint.replace('..albumId..', nonExistentAlbumId);
         let response = await request(app).delete(testEndpoint);
@@ -424,7 +418,6 @@ describe('POST /api/albums - Create a new album', () => {
 //UPDATE ALBUM
 describe('PATCH /api/albums/:id - Update an album', () => {
     const endpoint = '/api/albums/..albumId..';
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
@@ -439,7 +432,8 @@ describe('PATCH /api/albums/:id - Update an album', () => {
 
         const response = await request(app).patch(testEndpoint).send(fullAlbumDataPayload);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
 
@@ -473,8 +467,7 @@ describe('PATCH /api/albums/:id - Update an album', () => {
         expect(response.status).toBe(204);
     });
 
-    //run additional tests if endpoint exists
-    (endpointExists ? it : it.skip)('should return 404 when attempting to update an album that doesn\'t exist', async () => {
+    it('should return 404 when attempting to update an album that doesn\'t exist', async () => {
         const nonExistentAlbumId = 9999;
         const testEndpoint = endpoint.replace('..albumId..', nonExistentAlbumId);
         const fullAlbumDataPayload = {
@@ -541,14 +534,14 @@ describe('GET /api/artists/search/:searchTerm - Search Artists', () => {
 describe('GET /api/artists/:id - Retrieve an artist by id', () => {
     const artistId = 128; // Rush
     const endpoint = '/api/artists/..artistId..';
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
         const testEndpoint = endpoint.replace('..artistId..', artistId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
   
@@ -562,8 +555,7 @@ describe('GET /api/artists/:id - Retrieve an artist by id', () => {
         expect(response.body.Name).not.toBeUndefined()
     });
 
-    // run additional tests
-    (endpointExists ? it : it.skip)('should return 404 when an artist is not found', async () => {
+    it('should return 404 when an artist is not found', async () => {
         const artistId = 9999; // Assuming this ID does not exist in the database
         let response = await request(app).get(`/api/artists/${artistId}`);
         expect(response.status).toBe(404);
@@ -573,7 +565,6 @@ describe('GET /api/artists/:id - Retrieve an artist by id', () => {
 //DELETE SINGLE ARTIST BY ID
 describe('DELETE /api/artists/:id - Delete an artist by id', () => {
     const endpoint = `/api/artists/..artistId..`;
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
@@ -581,7 +572,8 @@ describe('DELETE /api/artists/:id - Delete an artist by id', () => {
         const testEndpoint = endpoint.replace('..artistId..', idToTest);
         const response = await request(app).delete(testEndpoint);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
     
@@ -593,8 +585,7 @@ describe('DELETE /api/artists/:id - Delete an artist by id', () => {
         expect(response.status).toBe(204);
     });
 
-    // run additional tests
-    (endpointExists ? it : it.skip)('should return 404 when attempting to delete an artist that doesn\'t exist', async () => {
+    it('should return 404 when attempting to delete an artist that doesn\'t exist', async () => {
         const nonExistentArtistId = 9999;
         const testEndpoint = endpoint.replace('..artistId..', nonExistentArtistId);
         let response = await request(app).delete(testEndpoint);
@@ -620,7 +611,6 @@ describe('POST /api/artists - Create a new artist', () => {
 //UPDATE ARTIST
 describe('PATCH /api/artists/:id - Update an artist', () => {
     const endpoint = `/api/artists/..artistId..`;
-    let endpointExists = true;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
@@ -631,7 +621,8 @@ describe('PATCH /api/artists/:id - Update an artist', () => {
         }
         const response = await request(app).patch(testEndpoint).send(updatePayload);
         if(response.status === 404){
-            endpointExists = false;
+            console.warn('Endpoint not yet implemented. Skipping tests.');
+            throw new Error('Endpoint not yet implemented');
         }
     });
   
@@ -647,8 +638,7 @@ describe('PATCH /api/artists/:id - Update an artist', () => {
         expect(response.status).toBe(204);
     });
 
-    // run additional tests
-    (endpointExists ? it : it.skip)('should return 404 when attempting to update an artist that doesn\'t exist', async () => {
+    it('should return 404 when attempting to update an artist that doesn\'t exist', async () => {
         const nonExistentArtistId = 9999;
         const testEndpoint = endpoint.replace('..artistId..', nonExistentArtistId);
         const updatePayload = {
