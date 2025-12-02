@@ -85,12 +85,11 @@
                         })
                         .then(async response => {
                             switch(response.status){
-                                case 200:
                                 case 201:{
                                     // Handle success
                                     response.json()
                                         .then(async json => {
-                                            const newArtistId = json.lastInsertRowid; //should come from API response
+                                            const newArtistId = json.lastInsertRowid;
                                             sessionStorage.clear()
                                             sessionStorage.setItem("selectedArtistId", newArtistId);
                                             sessionStorage.setItem("selectedArtistName", artistName);

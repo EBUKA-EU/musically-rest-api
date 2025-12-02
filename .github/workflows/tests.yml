@@ -1,0 +1,32 @@
+name: Run Tests
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
+  #     - master
+  # pull_request:
+  #   branches:
+  #     - main
+  #     - master
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install existing dependencies, Jest, Supertest
+        run: npm install && npm install --save-dev jest supertest
+
+      - name: Run tests
+        run: node --experimental-vm-modules node_modules/jest/bin/jest.js --no-cache --color
+        #run: npx jest --no-cache --color
