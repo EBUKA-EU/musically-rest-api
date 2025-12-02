@@ -347,7 +347,7 @@
                         : '/api/artists';
                         
                     const response = await fetch(endpoint);
-                    if (!response.ok) {
+                    if (response.status !== 200) {
                         throw new Error('Network response was not ok');
                     }
                     return await response.json();

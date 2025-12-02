@@ -91,7 +91,7 @@
                             method: "DELETE",
                         })
                         .then(async response => {
-                            if (response.ok) {
+                            if (response.status === 204) {
                                 sessionStorage.removeItem("selectedTrackId")
                                 sessionStorage.removeItem("selectedTrackName")
                                 await showModalMessage("Success", `Track ${trackName} deleted successfully.`);

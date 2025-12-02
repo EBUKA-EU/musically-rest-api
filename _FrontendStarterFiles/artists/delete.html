@@ -85,7 +85,7 @@
                             method: "DELETE",
                         })
                         .then(async response => {
-                            if (response.ok) {
+                            if (response.status === 204) {
                                 sessionStorage.clear()
                                 await showModalMessage("Success", `Artist ${artistName} deleted successfully.`);
                                 // Redirect to the main page after deletion or cancellation
