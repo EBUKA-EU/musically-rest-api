@@ -113,8 +113,7 @@ describe('GET /api/albums/:id/tracks - Retrieve all tracks for an album', () => 
         });
     });
 
-    it('should return 404 when album id does not exist in db', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when album id does not exist in db', async () => {
         const nonExistentAlbumId = 9999;
         const testEndpoint = endpoint.replace('..albumId..', nonExistentAlbumId);
         let response = await request(app).get(testEndpoint);
@@ -150,8 +149,7 @@ describe('GET /api/tracks/:id - Retrieve a track by id', () => {
     });
 
     // run additional tests
-    it('should return 404 when a track is not found', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when a track is not found', async () => {
         const nonExistentTrackId = 9999;
         const testEndpoint = endpoint.replace('..id..', nonExistentTrackId);
         let response = await request(app).get(testEndpoint);
@@ -182,8 +180,7 @@ describe('DELETE /api/tracks/:id - Delete a track by id', () => {
         expect(response.status).toBe(204);
     });
 
-    it('should return 404 when attempting to delete a track that doesn\'t exist', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when attempting to delete a track that doesn\'t exist', async () => {
         const nonExistentTrackId = 9999;
         const testEndpoint = endpoint.replace('..id..', nonExistentTrackId);
         let response = await request(app).delete(testEndpoint);
@@ -271,8 +268,7 @@ describe('PATCH /api/tracks/:id - Update a track', () => {
     });
 
     //run additional tests if endpoint exists if endpoint exists
-    it('should return 404 when attempting to update a track that doesn\'t exist', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when attempting to update a track that doesn\'t exist', async () => {
         const nonExistentTrackId = 9999;
         const testEndpoint = endpoint.replace('..id..', nonExistentTrackId);
 
@@ -330,8 +326,7 @@ describe('GET /api/artists/:id/albums - Retrieve all albums for an artist', () =
     });
 
     //run additional tests if endpoint exists
-    it('should return 404 when a specified artist id does not exist', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when a specified artist id does not exist', async () => {
         const nonExistentArtistId = 9999; // Assuming this ID does not exist in the database
         const testEndpoint = endpoint.replace('..artistId..', nonExistentArtistId);
         let response = await request(app).get(testEndpoint);
@@ -366,8 +361,7 @@ describe('GET /api/albums/:id - Retrieve an album by id', () => {
     });
 
     // run additional tests
-    it('should return 404 when a specified album record does not exist', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when a specified album record does not exist', async () => {
         const albumId = 9999; // Assuming this ID does not exist in the database
         const testEndpoint = endpoint.replace('..albumId..', albumId);
         let response = await request(app).get(testEndpoint);
@@ -400,8 +394,7 @@ describe('DELETE /api/albums/:id - Delete an album by id', () => {
     });
 
     // run additional tests
-    it('should return 404 when attempting to delete an album that doesn\'t exist', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when attempting to delete an album that doesn\'t exist', async () => {
         const nonExistentAlbumId = 9999;
         const testEndpoint = endpoint.replace('..albumId..', nonExistentAlbumId);
         let response = await request(app).delete(testEndpoint);
@@ -481,8 +474,7 @@ describe('PATCH /api/albums/:id - Update an album', () => {
     });
 
     //run additional tests if endpoint exists
-    it('should return 404 when attempting to update an album that doesn\'t exist', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when attempting to update an album that doesn\'t exist', async () => {
         const nonExistentAlbumId = 9999;
         const testEndpoint = endpoint.replace('..albumId..', nonExistentAlbumId);
         const fullAlbumDataPayload = {
@@ -571,8 +563,7 @@ describe('GET /api/artists/:id - Retrieve an artist by id', () => {
     });
 
     // run additional tests
-    it('should return 404 when an artist is not found', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when an artist is not found', async () => {
         const artistId = 9999; // Assuming this ID does not exist in the database
         let response = await request(app).get(`/api/artists/${artistId}`);
         expect(response.status).toBe(404);
@@ -603,8 +594,7 @@ describe('DELETE /api/artists/:id - Delete an artist by id', () => {
     });
 
     // run additional tests
-    it('should return 404 when attempting to delete an artist that doesn\'t exist', async () => {
-        if(!endpointExists) return;    
+    (endpointExists ? it : it.skip)('should return 404 when attempting to delete an artist that doesn\'t exist', async () => {
         const nonExistentArtistId = 9999;
         const testEndpoint = endpoint.replace('..artistId..', nonExistentArtistId);
         let response = await request(app).delete(testEndpoint);
@@ -658,8 +648,7 @@ describe('PATCH /api/artists/:id - Update an artist', () => {
     });
 
     // run additional tests
-    it('should return 404 when attempting to update an artist that doesn\'t exist', async () => {
-        if(!endpointExists) return;
+    (endpointExists ? it : it.skip)('should return 404 when attempting to update an artist that doesn\'t exist', async () => {
         const nonExistentArtistId = 9999;
         const testEndpoint = endpoint.replace('..artistId..', nonExistentArtistId);
         const updatePayload = {
