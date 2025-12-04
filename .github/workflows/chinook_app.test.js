@@ -433,7 +433,7 @@ describe('PATCH /api/albums/:id - Update an album', () => {
         const albumIdToUpdate = 112; // The Number of the Beast
         const testEndpoint = endpoint.replace('..albumId..', albumIdToUpdate);
         const fullAlbumDataPayload = {
-            Title: 'The Number of the Beast UPDATED',
+            Title: 'UPDATED Title',
             ReleaseYear: 1966,
             ArtistId: 90
         };
