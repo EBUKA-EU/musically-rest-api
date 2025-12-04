@@ -433,7 +433,7 @@ describe('PATCH /api/albums/:id - Update an album', () => {
         const albumIdToUpdate = 112; // The Number of the Beast
         const testEndpoint = endpoint.replace('..albumId..', albumIdToUpdate);
         const fullAlbumDataPayload = {
-            Title: 'UPDATED Title',
+            Title: 'The Number of the Beast UPDATED',
             ReleaseYear: 1966,
             ArtistId: 90
         };
@@ -769,7 +769,7 @@ describe('VALIDATION TESTS', () => {
     it('CREATE ALBUM - title too long', async () => {
         const testEndpoint = '/api/albums';
         const invalidAlbum = {
-            Title: 'This title is definitely way too long to pass validation', // > allowed length
+            Title: 'This title is definitely way too long to pass validation alskdjflaks djflak sdlkka sdlkfj alksdj flakjs dflkajs dflkja sldkfj alksdj flaksj dflkaj sdlkfj aldskjf lakdjf laksjd flaksj dlfkaj sdlkfj alskdjf laskdj', // > allowed length
             ArtistId: 102
         };
     
