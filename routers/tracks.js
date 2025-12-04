@@ -14,9 +14,9 @@ router.get('/:id', (req, res) => {
         const statement = db.prepare(`SELECT * FROM tracks WHERE TrackId = ?;`);
         const data = statement.get(req.params.id);
 
-        if(!data) {
-            return res.status(404).send()
-        }
+        // if(!data) {
+        //     return res.status(404).send()
+        // }
 
         res.json(data);
     } catch(err) {
@@ -53,7 +53,7 @@ router.patch('/:id', celebrate({ [Segments.BODY]: updateTrackSchema }), (req, re
             return res.status(404).send();
         }
 
-        res.status(200).send();
+        res.status(204).json();
 
     } catch (err) {
         res.status(500).json({ message: "Error: Try again later" });

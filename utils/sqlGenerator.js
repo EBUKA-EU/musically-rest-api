@@ -6,10 +6,13 @@ export function generateInsertStatement(requestBody, tableName) {
     for (const key in requestBody) {
         columns.push(key);
         values.push(requestBody[key]);
-        console.log(`key: ${key} -value: ${requestBody[key]}`);
+        //console.log(`key: ${key} -value: ${requestBody[key]}`);
     }
 
     const sql = `INSERT INTO ${tableName} (${columns.join(', ')}) VALUES (${columns.map(column => '?').join(', ')});`
+
+    console.log(sql);
+    console.log(values);
 
     return {
         sql,
@@ -34,7 +37,7 @@ export function generateUpdateStatement(requestBody, tableName, primaryKeyColumn
 
     console.log(sql);
     console.log(values);
-    
+
     return {
         sql,
         values

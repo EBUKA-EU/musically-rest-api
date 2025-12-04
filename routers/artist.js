@@ -37,9 +37,9 @@ router.get('/:id/albums', (req, res) => {
         const data = queryStatement.all([req.params.id]);
 
         //handle the return of the data query
-        if(!data || data.length === 0) {
-            return res.status(404).send();
-        }
+        // if(!data || data.length === 0) {
+        //     return res.status(404).send();
+        // }
 
         //send that data
         res.json(data);
