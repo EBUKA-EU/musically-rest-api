@@ -26,11 +26,15 @@ export function generateUpdateStatement(requestBody, tableName, primaryKeyColumn
     for(const key in requestBody) {
         columns.push(key);
         values.push(requestBody[key]);
-        console.log(`key: ${key} -value: ${requestBody[key]}`);
+        //console.log(`key: ${key} -value: ${requestBody[key]}`);
     }
 
-    const sql = `UPDATE ${tableName} SET ${columns.map(column => `${column}=?`).join(', ')} WHERE ${primaryKeyColumn} = ${primaryKeyValue};`
+    const sql = `UPDATE ${tableName} SET ${columns.map(column => `${column}=?`).join(', ')} WHERE ${primaryKeyColumn} = ?;`
+    values.push(primaryKeyValue);
 
+    console.log(sql);
+    console.log(values);
+    
     return {
         sql,
         values

@@ -7,7 +7,23 @@ import { generateInsertStatement, generateUpdateStatement, generateDeleteStateme
 const router = express.Router();
 
 
+//End point to get a single track by ID
+router.get('/:id', (req, res) => {
+    try {
 
+        const statement = db.prepare(`SELECT * FROM tracks WHERE TrackId = ?;`);
+        const data = statement.get(req.params.id);
+
+        if(!data) {
+            return res.status(404).send()
+        }
+
+        res.json(data);
+    } catch(err) {
+        console.log(err);
+        res.status(500).json({message: "Error: Try again later"});
+    }
+})
 
 
 // CREATE NEW TRACK
