@@ -1,0 +1,67 @@
+import express from 'express';
+import { celebrate, Segments } from 'celebrate';
+import { db } from '../utils/db';
+import { createTrackSchema, updateTrackSchema } from '../utils/schemas';
+import { generateInsertStatement, generateUpdateStatement, generateDeleteStatement } from '../utils/sqlGenerator';
+
+const router = express.Router();
+
+
+
+// CREATE NEW TRACK
+router.post('/', celebrate({ [Segments.BODY]: createTrackSchema }), (req, res) => {
+    try {
+        const { sql, values } = generateInsertStatement(req.body, "tracks");
+        const queryStatement = db.prepare(sql);
+        const result = queryStatement.run(values);
+
+        res.status(201).json(result);
+
+    } catch (err) {
+        res.status(500).json({ message: "Error: Try again later" });
+        console.log(err);
+    }
+});
+
+
+// UPDATE EXISTING TRACK
+router.patch('/:id', celebrate({ [Segments.BODY]: updateTrackSchema }), (req, res) => {
+    try {
+        const { sql, values } = generateUpdateStatement(req.body, "tracks", "TrackId", req.params.id);
+        const queryStatement = db.prepare(sql);
+        const { changes } = queryStatement.run(values);
+
+        if (!changes) {
+            return res.status(404).send();
+        }
+
+        res.status(200).send();
+
+    } catch (err) {
+        res.status(500).json({ message: "Error: Try again later" });
+        console.log(err);
+    }
+});
+
+
+// DELETE TRACK
+router.delete('/:id', (req, res) => {
+    try {
+        const { sql, values } = generateDeleteStatement("tracks", "TrackId", req.params.id);
+        const queryStatement = db.prepare(sql);
+        const result = queryStatement.run(values);
+
+        if (!result.changes) {
+            return res.status(404).send();
+        }
+
+        res.status(204).send();
+
+    } catch (err) {
+        res.status(500).json({ message: "Error: Try again later" });
+        console.log(err);
+    }
+});
+
+
+export default router;

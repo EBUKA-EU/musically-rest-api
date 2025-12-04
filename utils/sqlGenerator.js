@@ -43,7 +43,7 @@ export function generateDeleteStatement(tableName, primaryKeyColumn, primaryKeyV
     const values = [primaryKeyValue];
     const sql = `DELETE FROM ${tableName} WHERE ${primaryKeyColumn} = ?;`;
 
-    console.log(`DELETE FROM ${tableName} WHERE ${primaryKeyColumn} = ${primaryKeyValue}`);
+    console.log(`deleted from ${tableName} WHERE ${primaryKeyColumn} = ${primaryKeyValue}`);
 
     return { sql, values };
 }
