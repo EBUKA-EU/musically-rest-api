@@ -1,0 +1,49 @@
+// Generate insert statement
+export function generateInsertStatement(requestBody, tableName) {
+    const columns = [];
+    const values = [];
+
+    for (const key in requestBody) {
+        columns.push(key);
+        values.push(requestBody[key]);
+        console.log(`key: ${key} -value: ${requestBody[key]}`);
+    }
+
+    const sql = `INSERT INTO ${tableName} (${columns.join(', ')}) VALUES (${columns.map(column => '?').join(', ')});`
+
+    return {
+        sql,
+        values
+    }
+}
+
+
+// Generate Update statement
+export function generateUpdateStatement(requestBody, tableName, primaryKeyColumn) {
+    const columns = [];
+    const values = [];
+
+    for(const key in requestBody) {
+        columns.push(key);
+        values.push(requestBody[key]);
+        console.log(`key: ${key} -value: ${requestBody[key]}`);
+    }
+
+    const sql = `UPDATE ${tableName} SET ${columns.map(column => `${column}=?`).join(', ')} WHERE ${primaryKeyColumn}=?;`
+
+    return {
+        sql,
+        values
+    }
+}
+
+
+// Generate Delete statement
+export function generateDeleteStatement(tableName, primaryKeyColumn, primaryKeyValue) {
+    const values = [primaryKeyValue];
+    const sql = `DELETE FROM ${tableName} WHERE ${primaryKeyColumn} = ?;`;
+
+    console.log(`DELETE FROM ${tableName} WHERE ${primaryKeyColumn} = ${primaryKeyValue}`);
+
+    return { sql, values };
+}
