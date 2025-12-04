@@ -16,11 +16,13 @@ app.use(express.json());
 app.use(express.urlencoded());
 // make our front end files the staticc content to be served by express
 app.use(express.static('_FrontendStarterFiles'));
+//app.use('/albumart', express.static('_FrontendStarterFiles/albumart'));
+
 
 
 // Define my routers
 app.use('/api/artists', artistRouter);
-app.use('/api/albums/', albumRouter);
+app.use('/api/albums', albumRouter);
 app.use('/api/tracks', trackRouter);
 
 

@@ -1,30 +1,31 @@
 import express from 'express';
 import { celebrate, Segments } from 'celebrate';
-import { db } from '../utils/db';
-import { createArtistSchema, updateArtistSchema } from '../utils/schemas';
-import { generateUpdateStatement, generateInsertStatement, generateDeleteStatement } from '../utils/sqlGenerator';
+import { db } from '../utils/db.js';
+import { createArtistSchema, updateArtistSchema } from '../utils/schemas.js';
+import { generateUpdateStatement, generateInsertStatement, generateDeleteStatement } from '../utils/sqlGenerator.js';
 
 const router = express.Router();
 
-// ENDPOINT TO GET ALL ARTISTS
-router.get('/', (req, res) => {
-    try{
-        //define a query to interact with the database
-        const queryStatement = db.prepare('SELECT * FROM artists;');
-        // specify what data to retrieve
-        const data = queryStatement.all();
 
-        //send the data
+//SEARCH ARTIST 
+router.get('/search/:term', (req, res) => {
+
+    try {
+
+        const searchTerm = req.params.term || '';
+        const seachPattern = `%${searchTerm}%`;
+
+        const statement = db.prepare(`SELECT * FROM artists WHERE Name LIKE ? COLLATE NOCASE;`);
+
+        const data = statement.all(seachPattern);
+
         res.json(data);
-
-        //view result in the console
-        console.log(data);
-    }catch(err){
-        // log the error somwhere to be analysed
-        res.status(500).json({ message: 'Error: Try again later'})
-        console.log(err)
+    }catch(err) {
+        res.status(500).json({ message: "Error: Try again later"});
+        console.log(err);
     }
 });
+
 
 
 // ENDPOINT TO GET ALBUMS FOR SELECTED ARTISTS
@@ -52,6 +53,29 @@ router.get('/:id/albums', (req, res) => {
     }
     
 });
+
+
+// ENDPOINT TO GET ALL ARTISTS
+router.get('/', (req, res) => {
+    try{
+        //define a query to interact with the database
+        const queryStatement = db.prepare('SELECT * FROM artists;');
+        // specify what data to retrieve
+        const data = queryStatement.all();
+
+        //send the data
+        res.json(data);
+
+        //view result in the console
+        console.log(data);
+    }catch(err){
+        // log the error somwhere to be analysed
+        res.status(500).json({ message: 'Error: Try again later'})
+        console.log(err)
+    }
+});
+
+
 
 // CREATE NEW ARTIST
 router.post('/', celebrate({[Segments.BODY]: createArtistSchema}), (req, res) => {
@@ -113,26 +137,6 @@ router.delete('/:id', (req, res) => {
         return res.status(204).send();
 
     }catch(err){
-        res.status(500).json({ message: "Error: Try again later"});
-        console.log(err);
-    }
-});
-
-
-//SEARCH ARTIST 
-router.get('/search/:term', (req, res) => {
-
-    try {
-
-        const searchTerm = req.params.term || '';
-        const seachPattern = `%${searchTerm}%`;
-
-        const statement = db.prepare(`SELECT * FROM artists WHERE Name LIKE ? COLLATE NOCASE;`);
-
-        const data = statement.all(seachPattern);
-
-        res.json(data);
-    }catch(err) {
         res.status(500).json({ message: "Error: Try again later"});
         console.log(err);
     }

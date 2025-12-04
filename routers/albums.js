@@ -1,9 +1,9 @@
 import express from 'express';
-import { db } from '../utils/db';
+import { db } from '../utils/db.js';
 import { celebrate, Segments } from 'celebrate';
-import { updateAlbumSchema, createAlbumSchema } from '../utils/schemas';
-import { generateInsertStatement, generateUpdateStatement, generateDeleteStatement } from '../utils/sqlGenerator';
-import upload from '../utils/upload';
+import { updateAlbumSchema, createAlbumSchema } from '../utils/schemas.js';
+import { generateInsertStatement, generateUpdateStatement, generateDeleteStatement } from '../utils/sqlGenerator.js';
+import upload from '../utils/upload.js';
 
 const router = express.Router();
 

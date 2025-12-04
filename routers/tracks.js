@@ -1,8 +1,8 @@
 import express from 'express';
 import { celebrate, Segments } from 'celebrate';
-import { db } from '../utils/db';
-import { createTrackSchema, updateTrackSchema } from '../utils/schemas';
-import { generateInsertStatement, generateUpdateStatement, generateDeleteStatement } from '../utils/sqlGenerator';
+import { db } from '../utils/db.js';
+import { createTrackSchema, updateTrackSchema } from '../utils/schemas.js';
+import { generateInsertStatement, generateUpdateStatement, generateDeleteStatement } from '../utils/sqlGenerator.js';
 
 const router = express.Router();
 
