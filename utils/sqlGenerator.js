@@ -19,7 +19,7 @@ export function generateInsertStatement(requestBody, tableName) {
 
 
 // Generate Update statement
-export function generateUpdateStatement(requestBody, tableName, primaryKeyColumn) {
+export function generateUpdateStatement(requestBody, tableName, primaryKeyColumn, primaryKeyValue) {
     const columns = [];
     const values = [];
 
@@ -29,7 +29,7 @@ export function generateUpdateStatement(requestBody, tableName, primaryKeyColumn
         console.log(`key: ${key} -value: ${requestBody[key]}`);
     }
 
-    const sql = `UPDATE ${tableName} SET ${columns.map(column => `${column}=?`).join(', ')} WHERE ${primaryKeyColumn}=?;`
+    const sql = `UPDATE ${tableName} SET ${columns.map(column => `${column}=?`).join(', ')} WHERE ${primaryKeyColumn} = ${primaryKeyValue};`
 
     return {
         sql,

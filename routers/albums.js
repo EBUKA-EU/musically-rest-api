@@ -8,15 +8,35 @@ import upload from '../utils/upload.js';
 const router = express.Router();
 
 
+// GET a single album by ID
+router.get('/:id', (req, res) => {
+    try {
+        const statement = db.prepare('SELECT * FROM albums WHERE AlbumId = ?;');
+        const album = statement.get(req.params.id);
+
+        // if (album.length() < 0) {
+        //     return res.status(404).send();
+        // }
+
+        res.json(album);
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ message: "Error: Try again later" });
+    }
+});
+
+
+
+
 // GET TRACKS FOR SPECIFIC ALBUM
 router.get('/:id/tracks', (req, res) => {
     try {
         const queryStatement = db.prepare("SELECT * FROM tracks WHERE AlbumId = ?;");
         const data = queryStatement.all([req.params.id]);
 
-        if (!data || data.length === 0) {
-            return res.status(404).send();
-        }
+        // if (data.length === 0) {
+        //     return res.json();
+        // }
 
         res.json(data);
         console.log(data);

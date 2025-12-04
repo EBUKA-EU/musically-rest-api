@@ -55,6 +55,7 @@ router.get('/:id/albums', (req, res) => {
 });
 
 
+
 // ENDPOINT TO GET ALL ARTISTS
 router.get('/', (req, res) => {
     try{
