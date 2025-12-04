@@ -243,7 +243,7 @@ describe('PATCH /api/tracks/:id - Update a track', () => {
             .patch(testEndpoint)
             .send(fullTrackDataPayload);
 
-        expect(response.status).toBe(200);
+        expect(response.status).toBe(204);
     });
 
     it('should update a track with partial payload (payload doesn\'t contain all required fields) and return success code', async () => {
@@ -258,7 +258,7 @@ describe('PATCH /api/tracks/:id - Update a track', () => {
             .patch(testEndpoint)
             .send(partialTrackDataPayload);
 
-        expect(response.status).toBe(200);
+        expect(response.status).toBe(204);
     });
 
     it('should return 404 when attempting to update a track that doesn\'t exist', async () => {
