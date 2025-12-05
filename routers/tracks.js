@@ -22,7 +22,7 @@ router.get('/:id', (req, res) => {
             res.status(404).send();
         }
 
-        res.json(data);
+        res.json(track);
     } catch(err) {
         console.log(err);
         res.status(500).json({message: "Error: Try again later"});

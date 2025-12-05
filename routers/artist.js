@@ -93,7 +93,7 @@ router.get('/:id', (req, res) => {
             res.status(404).send();
         }
 
-        res.status(200).json(data);
+        res.status(200).json(artist);
 
     }catch(err){
         // log the error somwhere to be analysed
