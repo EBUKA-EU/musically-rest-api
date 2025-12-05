@@ -24,6 +24,7 @@ router.get('/:id', (req, res) => {
         }
 
         res.status(200).json(album);
+        console.log(album);
     } catch (err) {
         console.log(err);
         res.status(500).json({ message: "Error: Try again later" });
@@ -36,18 +37,19 @@ router.get('/:id', (req, res) => {
 // GET TRACKS FOR SPECIFIC ALBUM
 router.get('/:id/tracks', (req, res) => {
     try {
+        const albumId = req.params.id;
         const queryStatement = db.prepare("SELECT * FROM tracks WHERE AlbumId = ?;");
-        const data = queryStatement.all([req.params.id]);
+        const albumTracks = queryStatement.all([albumId]);
 
         // if (data.length === 0) {
         //     return res.json();
         // }
-        if(!req.params.id){
+        if(!albumTracks){
             res.status(404).send();
         }
 
-        res.status(200).json(data);
-        console.log(data);
+        res.status(200).json(albumTracks);
+        console.log(albumTracks);
 
     } catch (err) {
         res.status(500).json({ message: "Error: Try again later" });

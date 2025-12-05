@@ -31,25 +31,27 @@ router.get('/search/:term', (req, res) => {
 // ENDPOINT TO GET ALBUMS FOR SELECTED ARTISTS
 router.get('/:id/albums', (req, res) => {
     try{
+
+        const artistId = req.params.id;
         //define the query to get artists by id
         const queryStatement = db.prepare('SELECT * FROM  albums WHERE ArtistId = ?;');
         //define the data of that particular artist gotten from the id
-        const data = queryStatement.all([req.params.id]);
+        const artistAlbums = queryStatement.all([artistId]);
 
         //handle the return of the data query
         // if(!data || data.length === 0) {
         //     return res.status(404).send();
         // }
 
-        if(!req.params.id){
-            return res.status(404).send();
+        if(!artistAlbums){
+            res.status(404).send();
         }
 
         //send that data
-        res.status(200).json(data);
+        res.status(200).json(artistAlbums);
 
         //view result in the console
-        console.log(data);
+        console.log(artistAlbums);
     }catch(err){
         // log the error somwhere to be analysed
         res.status(500).json({ message: 'Error: Try again later'})
@@ -138,7 +140,7 @@ router.patch('/:id', celebrate({[Segments.BODY]: updateArtistSchema}), (req, res
         if(!changes) {
             res.status(404).send();
         }else{
-            res.status(200).send();
+            res.status(204).send();
         }
 
     }catch(err) {
