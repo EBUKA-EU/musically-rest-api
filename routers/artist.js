@@ -41,8 +41,12 @@ router.get('/:id/albums', (req, res) => {
         //     return res.status(404).send();
         // }
 
+        if(!req.params.id){
+            return res.status(404).send();
+        }
+
         //send that data
-        res.json(data);
+        res.status(200).json(data);
 
         //view result in the console
         console.log(data);
@@ -75,6 +79,27 @@ router.get('/', (req, res) => {
         console.log(err)
     }
 });
+
+
+//ENDPOINT TO GET ARTIST BY ID
+router.get('/:id', (req, res) => {
+    try{
+        const statement = db.prepare('SELECT * FROM artists WHERE ArtistId = ?;');
+        const data = statement.get([req.params.id]);
+
+        if(!req.params.id) {
+            res.status(404).send();
+        }
+
+        res.status(200).json(data);
+
+    }catch(err){
+        // log the error somwhere to be analysed
+        res.status(500).json({ message: 'Error: Try again later'})
+        console.log(err)
+    }
+    
+})
 
 
 

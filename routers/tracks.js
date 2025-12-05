@@ -17,6 +17,9 @@ router.get('/:id', (req, res) => {
         // if(!data) {
         //     return res.status(404).send()
         // }
+        if(!req.params.id) {
+            res.status(404).send();
+        }
 
         res.json(data);
     } catch(err) {
