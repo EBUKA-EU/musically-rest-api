@@ -283,26 +283,34 @@ describe('PATCH /api/tracks/:id - Update a track', () => {
 
 //GET ARTIST ALBUMS
 describe('GET /api/artists/:id/albums - Retrieve all albums for an artist', () => {
-    const artistId = 90 ; //Iron Maiden
+    const artistWithAlbumsId = 90 ; //Iron Maiden
+    const artistWithoutAlbumsId = 192; //DJ Dolores & Orchestra Santa Massa
+    
     const endpoint = `/api/artists/..artistId../albums`;
     
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
-        const testEndpoint = endpoint.replace('..artistId..', artistId);
+        const testEndpoint = endpoint.replace('..artistId..', artistWithAlbumsId);
         const response = await request(app).get(testEndpoint);
         if(response.status === 404){
             throw new Error('Endpoint not yet implemented');
         }
     });
 
-    it('should return the correct status code for existing artist', async () => {
-        const testEndpoint = endpoint.replace('..artistId..', artistId);
+    it('should return the correct status code for existing artist with albums', async () => {
+        const testEndpoint = endpoint.replace('..artistId..', artistWithAlbumsId);
+        let response = await request(app).get(testEndpoint);
+        expect(response.status).toBe(200);
+    });
+
+    it('should return the correct status code for existing artist with no albums', async () => {
+        const testEndpoint = endpoint.replace('..artistId..', artistWithoutAlbumsId);
         let response = await request(app).get(testEndpoint);
         expect(response.status).toBe(200);
     });
     
-    it('should return an array of albums from the database for existing artist', async () => {
-        const testEndpoint = endpoint.replace('..artistId..', artistId);
+    it('should return an array of albums from the database for existing artist with albums', async () => {
+        const testEndpoint = endpoint.replace('..artistId..', artistWithAlbumsId);
         let response = await request(app).get(testEndpoint);
        
         expect(Array.isArray(response.body)).toBe(true); 
@@ -315,6 +323,14 @@ describe('GET /api/artists/:id/albums - Retrieve all albums for an artist', () =
             expect(album.AlbumArt).not.toBeUndefined()
             expect(album.ReleaseYear).not.toBeUndefined()
         });
+    });
+
+    it('should return an empty array from the database for existing artist without albums', async () => {
+        const testEndpoint = endpoint.replace('..artistId..', artistWithoutAlbumsId);
+        let response = await request(app).get(testEndpoint);
+       
+        expect(Array.isArray(response.body)).toBe(true); 
+        expect(response.body.length).toBe(0);
     });
 
     it('should return appropriate response code when a specified artist id does not exist', async () => {
