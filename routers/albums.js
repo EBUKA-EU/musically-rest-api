@@ -11,13 +11,15 @@ const router = express.Router();
 // GET a single album by ID
 router.get('/:id', (req, res) => {
     try {
+
+        const albumId = req.params.id;
         const statement = db.prepare('SELECT * FROM albums WHERE AlbumId = ?;');
-        const album = statement.get(req.params.id);
+        const album = statement.get([albumId]);
 
         // if (album.length() < 0) {
         //     return res.status(404).send();
         // }
-        if(!req.params.id) {
+        if(!album) {
             res.status(404).send();
         }
 

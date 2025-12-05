@@ -11,13 +11,14 @@ const router = express.Router();
 router.get('/:id', (req, res) => {
     try {
 
+        const trackId = req.params.id
         const statement = db.prepare(`SELECT * FROM tracks WHERE TrackId = ?;`);
-        const data = statement.get(req.params.id);
+        const track = statement.get([trackId]);
 
         // if(!data) {
         //     return res.status(404).send()
         // }
-        if(!req.params.id) {
+        if(!track) {
             res.status(404).send();
         }
 

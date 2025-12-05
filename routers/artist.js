@@ -84,10 +84,12 @@ router.get('/', (req, res) => {
 //ENDPOINT TO GET ARTIST BY ID
 router.get('/:id', (req, res) => {
     try{
-        const statement = db.prepare('SELECT * FROM artists WHERE ArtistId = ?;');
-        const data = statement.get([req.params.id]);
 
-        if(!req.params.id) {
+        const artistId = req.params.id;
+        const statement = db.prepare('SELECT * FROM artists WHERE ArtistId = ?;');
+        const artist = statement.get([artistId]);
+
+        if(!artist) {
             res.status(404).send();
         }
 
