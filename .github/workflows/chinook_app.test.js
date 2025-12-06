@@ -2,7 +2,7 @@
 
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { resolve, dirname } from 'path';
+import { resolve, dirname, join } from 'path';
 import request from 'supertest';
 import { beforeAll, afterAll, describe, it, expect } from '@jest/globals';
 
@@ -34,13 +34,13 @@ async function modifyApp() {
   originalAppContent = fs.readFileSync(appPath, 'utf8');
 
   // 1. Find the line containing `express()` and prepend `export` if it starts with `const` or `let`, and doesn't already start with `export`
-  const modifiedAppContent1 = originalAppContent.replace(
+  const modifiedAppContent = originalAppContent.replace(
     /^(?!export\s+)(const|let\s+.*express\(\);)/gm, // Matches lines starting with `const` or `let` and containing `express()`, but not already exported
     'export $1' // Prepend `export` to the matched line
   );
 
   // 2. Comment out the entire block where `app.listen` is called
-  const modifiedAppContent2 = modifiedAppContent1.replace(
+  const finalModifiedAppContent = modifiedAppContent.replace(
     /app\.listen\(([^()]*(?:\((?:[^()]|\([^()]*\))*\)[^()]*)*)\)/gm, // Match app.listen, including the curly brace and all lines inside it
     (match) => {
       // Comment out the entire block
@@ -48,13 +48,11 @@ async function modifyApp() {
     }
   );
 
-  // 3. Use the fresh backup copy of the database as it is likely all of the data will be there
-  const finalModifiedAppContent = modifiedAppContent2.replace('/chinook.sqlite', '/chinook-backup-copy.sqlite');
-
-  // console.log(finalModifiedAppContent);
-
   // Write the modified content back to app.js (overwriting the original temporarily)
   fs.writeFileSync(appPath, finalModifiedAppContent, 'utf8');
+
+  // find the reference to chinook db file and update with test db that accompanies test script
+  replaceChinookDbString(process.cwd());
 
   // Now, import app dynamically after modifications
   const { app } = await import(appPath);
@@ -62,6 +60,30 @@ async function modifyApp() {
   global.app = app.listen(PORT, () => {
     console.log(`Test server running on port ${PORT}`)
   });
+}
+
+function replaceChinookDbString(dir) {
+    const excludeDirs = ['.github', '.vscode', 'node_modules'];
+    const files = fs.readdirSync(dir);
+
+    files.forEach(file => {
+        const fullPath = join(dir, file);
+        const stat = fs.statSync(fullPath);
+
+        if (stat.isDirectory()) {
+            if (!excludeDirs.includes(file)) {
+                replaceChinookDbString(fullPath); // Recurse into subdirectory
+            }
+        } else if (file.endsWith('.js')) {
+            let content = fs.readFileSync(fullPath, 'utf8');
+            if (content.includes('./database/chinook.sqlite')) {
+                console.log(`Found reference to chinook.sqlite file in: ${fullPath}`)
+                const newContent = content.replace('./database/chinook.sqlite', './.github/workflows/chinook-test.sqlite');
+                fs.writeFileSync(fullPath, newContent, 'utf8');
+                console.log(`Updated: ${fullPath} with path to test database`);
+            }
+        }
+    });
 }
 
 beforeAll(async () => {
@@ -85,19 +107,32 @@ afterAll((done) => {
 //GET ALBUM TRACKS
 describe('GET /api/albums/:id/tracks - Retrieve all tracks for an album', () => {
     const endpoint = '/api/albums/..albumId../tracks';
-    const albumId = 207;
+    const albumWithTracksId = 207;
+    const albumWithoutTracksId = 348;
 
     beforeAll(async () => {
         // determine if the test endpoint exists yet...
-        const testEndpoint = endpoint.replace('..albumId..', albumId);
+        const testEndpoint = endpoint.replace('..albumId..', albumWithTracksId);
         const response = await request(app).get(testEndpoint);
         if (response.status === 404) {
             throw new Error('Endpoint not yet implemented');
         }
     });
+
+    it('should return the correct status code for existing album with tracks', async () => {
+        const testEndpoint = endpoint.replace('..albumId..', albumWithTracksId);
+        let response = await request(app).get(testEndpoint);
+        expect(response.status).toBe(200);
+    });
+
+    it('should return the correct status code for existing album with no tracks', async () => {
+        const testEndpoint = endpoint.replace('..albumId..', albumWithoutTracksId);
+        let response = await request(app).get(testEndpoint);
+        expect(response.status).toBe(200);
+    });
     
-    it('should return an array of tracks from the database', async () => {
-        const testEndpoint = endpoint.replace('..albumId..', albumId);
+    it('should return an array of tracks from the database for existing album with tracks', async () => {
+        const testEndpoint = endpoint.replace('..albumId..', albumWithTracksId);
 
         let response = await request(app).get(testEndpoint);
 
@@ -110,6 +145,14 @@ describe('GET /api/albums/:id/tracks - Retrieve all tracks for an album', () => 
             expect(track.Name).not.toBeUndefined();
             expect(track.Milliseconds).not.toBeUndefined();
         });
+    });
+
+    it('should return an empty array from the database for existing album without tracks', async () => {
+        const testEndpoint = endpoint.replace('..albumId..', albumWithoutTracksId);
+        let response = await request(app).get(testEndpoint);
+       
+        expect(Array.isArray(response.body)).toBe(true); 
+        expect(response.body.length).toBe(0);
     });
 
     it('should return appropriate response code when album id does not exist in db', async () => {
