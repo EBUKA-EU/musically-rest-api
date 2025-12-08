@@ -36,18 +36,18 @@ router.get('/:id/tracks', (req, res) => {
     try {
         const albumId = req.params.id;
 
-        if(!albumId){
-            res.status(404).send();
-        }
-        
-        const queryStatement = db.prepare("SELECT * FROM tracks WHERE AlbumId = ?;");
-        const albumTracks = queryStatement.all([albumId]);
+        const queryStatement1 = db.prepare('SELECT * FROM albums WHERE AlbumId = ?;');
+        const album = queryStatement1.get([albumId]);
 
-        if(!albumTracks){
+        if(!album){
             res.status(404).send();
-        }else{
-            res.status(200).json(albumTracks);
         }
+
+        const queryStatement2 = db.prepare('SELECT * FROM tracks WHERE AlbumId = ?;')
+        const albumTracks = queryStatement2.all(albumId);
+
+        res.status(200).json(tracks);
+        
         console.log(albumTracks);
 
     } catch (err) {
