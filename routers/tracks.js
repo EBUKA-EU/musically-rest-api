@@ -15,9 +15,7 @@ router.get('/:id', (req, res) => {
         const statement = db.prepare(`SELECT * FROM tracks WHERE TrackId = ?;`);
         const track = statement.get([trackId]);
 
-        // if(!data) {
-        //     return res.status(404).send()
-        // }
+        
         if(!track) {
             res.status(404).send();
         }
@@ -27,7 +25,7 @@ router.get('/:id', (req, res) => {
         console.log(err);
         res.status(500).json({message: "Error: Try again later"});
     }
-})
+});
 
 
 // CREATE NEW TRACK

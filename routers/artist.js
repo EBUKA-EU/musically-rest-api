@@ -45,11 +45,10 @@ router.get('/:id/albums', (req, res) => {
 
         if(!artistAlbums){
             res.status(404).send();
+        }else {
+            //send that data
+            res.status(200).json(artistAlbums);
         }
-
-        //send that data
-        res.status(200).json(artistAlbums);
-
         //view result in the console
         console.log(artistAlbums);
     }catch(err){
