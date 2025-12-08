@@ -44,7 +44,7 @@ router.get('/:id/tracks', (req, res) => {
         // if (data.length === 0) {
         //     return res.json();
         // }
-        if(!albumTracks){
+        if(!albumId){
             res.status(404).send();
         }else{
             res.status(200).json(albumTracks);
