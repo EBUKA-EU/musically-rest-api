@@ -18,7 +18,6 @@ app.use(express.json());
 app.use(express.urlencoded());
 // make our front end files the staticc content to be served by express
 app.use(express.static('_FrontendStarterFiles'));
-//app.use('/albumart', express.static('_FrontendStarterFiles/albumart'));
 
 
 
@@ -29,7 +28,6 @@ app.use('/api/tracks', trackRouter);
 app.use('/api/themes', themeRouter);
 
 
-//ENDPOINT TO ACCOMODATE THE SUBMISSION OF ARTIST SEARCH AND RETURN SEARCHED ARTIST -- CASE SENSITIVE QUERY
 //ENDPOINT TO ACCOMODATE SELECTION OF MEDIA TYPES
 app.get('/api/mediatypes', (req, res) => {
     try {
