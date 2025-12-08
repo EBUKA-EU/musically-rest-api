@@ -38,8 +38,8 @@ router.get('/:id/albums', (req, res) => {
         //define the data of that particular artist gotten from the id
         const artistAlbums = queryStatement.all([artistId]);
 
-        if(!artistId){
-            res.status(404).send();
+        if(!artistAlbums){
+            res.status(404).json();
         }else {
             //send that data
             res.status(200).json(artistAlbums);
