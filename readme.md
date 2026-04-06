@@ -1,79 +1,168 @@
-<img width="200px" src="https://w0244079.github.io/nscc/nscc-jpeg.jpg">
+# 🎵 Musically REST API
 
-# INET 5010 - Chinook App Backend Assignment 3
+A production-style REST API for managing music catalog data across **Artists**, **Albums**, **Tracks**, and **UI Themes**.
 
-**Final of Three Cumulative Assignments**
+This project delivers full CRUD support, search capabilities, input validation, and modular route organization to support a complete frontend client experience.
 
-Welcome to the Chinook App Backend Assignment 3! This marks the concluding phase of our cumulative assignments, where you'll play a pivotal role in enhancing the backend logic of the Chinook App. Your task is to ensure seamless integration with the final set of frontend/client files provided, along with accommodating the latest changes made to the Chinook database.
+---
 
-## Assignment Background
+## 📌 Project Description
 
-The UI/Frontend team has diligently worked on the final set of pages, covering the complete lifecycle of Artists, Albums, and Tracks. The database team has introduced new elements, including a `ReleaseYear` column in the `albums` table and a new table called `themes`. Your mission is to adapt the backend to these changes and provide the necessary functionality to support the comprehensive set of frontend features.
+Musically REST API is a backend service built to power a music management application end-to-end.
 
-## New Requirements
+It supports the full lifecycle of key music entities:
 
-1. **Support Artist Operations:**
-   - Create Express.js endpoints to handle the creation, updating, and deletion of artists. Examine and identify the relevant code in the frontend files that will inform you as to how to implement the required endpoints.
-   - Ensure the backend seamlessly integrates with the corresponding frontend pages.
-   - Implement and use robust validation schemas using a known validation library to ensure data integrity.
-   - Use the respective frontend pages and the in-class code examples as a guide to inform your implementation of each needed endpoint.
-   - Note: The database team has implemented a `CASCADE DELETE` for artists meaning that when an artist is deleted, all related albums and tracks are also deleted automatically.
+- Creating
+- Updating
+- Retrieving
+- Deleting
 
-2. **Support Album Operations:**
-   - Create Express.js endpoints to handle the creation, updating, and deletion of albums. Examine and identify the relevant code in the frontend files that will inform you as to how to implement the required endpoints.
-   - Ensure the backend seamlessly integrates with the corresponding frontend pages.
-   - Implement and use robust validation schemas using a known validation library to ensure data integrity.
-   - Use the respective frontend pages and the in-class code examples as a guide to inform your implementation of each needed endpoint.
-   - Note: The database team has implemented a `CASCADE DELETE` for albums meaning that when an album is deleted, all related tracks are also deleted automatically.
+Artists, albums, and tracks are fully managed, while theme data is exposed for frontend personalization.
 
-3. **Support Track Operations:**
-   - Create Express.js endpoints to handle the creation, updating, and deletion of albums. Examine and identify the relevant code in the frontend files that will inform you as to how to implement the required endpoints.
-   - Ensure the backend seamlessly integrates with the corresponding frontend pages.
-   - Implement and use robust validation schemas using a known validation library to ensure data integrity.
-   - Use the respective frontend pages and the in-class code examples as a guide to inform your implementation of each needed endpoint.
-  
-4. **Support Artist Search:**
-   - The frontend team has added a search box that users can type in which triggers a search for the artists that match the search term.
-   - Create an endpoint in Express.js which handles the submission of the search term and performs a query which returns all records that match the search term.
-     - Research the `LIKE` SQL keyword to help build out your query against the database.
-   - Ensure that the query is case-insensitive.
-   - Use the respective frontend pages and the in-class code examples as a guide to inform your implementation of each needed endpoint.
+The codebase is structured for maintainability with:
 
-5. **Accommodate Database Changes:**
-   - The frontend pages have implemented the concept of themes which allows the end-user to select from a list of styling themes.
-   - The database team have implemented a new `themes` table in the provided database which define the available styling themes.
-   - Implement necessary server code to interact with the new `themes` table in the database.
-   - Correct implementation of the necessary endpoint will enable theme selection in the frontend pages.
+- Clear route separation
+- Validation-driven request handling
+- Compatibility with an updated database schema (including album release years and themes table)
 
-6. **Endpoint Refactoring:**
-   - Refactor your server code by removing endpoints from `app.js`. 
-   - Re-implement these endpoints using respective Express Routers. Refer to in-class examples and class discussion for guidance.
-   - Once completed, `app.js` should resemble more of a configuration file rather than a file containing endpoints. All endpoint code and libraries/packages supporting these endpoints should be relocated in an appropriate route file.
+---
 
-7. **Testing and Validation:**
-   - Utilize tools like Thunder Client and browser developer tools to thoroughly test each endpoint's functionality.
-   - Confirm that the backend seamlessly supports the complete set of frontend features.
-   - Ensure robust validation using a known validation library for all CRUD operations.
+## 🚀 Features
 
-## Important Considerations
+- Full CRUD operations for Artists, Albums, and Tracks
+- Artist search endpoint with case-insensitive partial matching
+- Database-aware cascade delete behavior
+- Validation schemas for create and update operations
+- Theme retrieval for frontend styling
+- Modular routing using Express Routers
+- Consistent error handling and API responses
+- Frontend-ready endpoint design
 
-1. **Code Migration:**
-   - Begin this assignment by copying your existing app.js and package.json files from Assignment 2 as a starting point.
-   - Refrain from copying the database or static frontend files, as new versions are provided in the latest repository.
-   - This version of the app should from the very outset be able to perform all the actions you implemented in the first two assignment phases before beginning to implement the new required server functionality.
+---
 
-2. **Database Alterations:**
-   - Acknowledge the new `ReleaseYear` column in the `albums` table and the introduction of the `themes` table.
+## 📊 API Capabilities Overview
 
-3. **Important Note: Do Not Modify Frontend Files**
-   - The provided frontend files are considered final and complete. Do not alter or modify these files. Focus solely on the backend server-side implementation.
+### 🎤 Artist Operations
 
-## Need Help?
+- Create new artists
+- Update existing artists
+- Delete artists
+- Search artists by name (case-insensitive, partial match)
 
-If you encounter difficulties or have questions, don't hesitate to reach out to your instructor for guidance. They are here to assist you throughout the assignment.
+### 💿 Album Operations
 
-## Your Impact
+- Create new albums
+- Update existing albums (including release year support)
+- Delete albums
 
-By successfully completing this assignment, you'll contribute to the comprehensive functionality of the Chinook App, enabling the frontend to manage Artists, Albums, and Tracks seamlessly. This assignment is the final step in the cumulative series, reflecting the culmination of your efforts.
+### 🎧 Track Operations
 
-Best of luck, and enjoy the final coding stretch!
+- Create new tracks
+- Update existing tracks
+- Delete tracks
+
+### 🎨 Theme Operations
+
+- Retrieve available themes for frontend selection
+
+---
+
+## ⚙️ How to Run
+
+### 1. Clone the repository
+
+    git clone <your-repo-url>
+    cd musically-api
+
+### 2. Install dependencies
+
+    npm install
+
+### 3. Configure environment variables
+
+Create a `.env` file in the project root:
+
+    PORT=5000
+    DB_HOST=
+    DB_USER=
+    DB_PASSWORD=
+    DB_NAME=
+
+### 4. Ensure database is ready
+
+- artists
+- albums (with release_year column)
+- tracks
+- themes
+
+### 5. Start the server
+
+    npm run dev
+
+or
+
+    npm start
+
+### 6. Test endpoints
+
+Use tools such as:
+
+- Thunder Client
+- Postman
+- Browser DevTools (for frontend integration testing)
+
+---
+
+## 🧰 Tech Stack
+
+- Node.js
+- Express.js
+- SQL Database (Chinook-style schema)
+- Validation library (e.g., Joi or Zod)
+- JavaScript
+
+---
+
+## 🎯 Project Purpose
+
+This project began as an academic backend milestone and was completed, refined, and presented to portfolio standard.
+
+### Key Objectives
+
+- Demonstrate practical REST API architecture for real client integration
+- Showcase robust CRUD and validation patterns
+- Illustrate maintainable route refactoring and modular server structure
+- Prove readiness to work with evolving database requirements
+- Present clean, production-quality backend engineering
+
+---
+
+### Suggested placeholders
+
+- Artist creation endpoint test
+- Album update with release year
+- Track deletion request
+- Artist search response example
+- Theme list response example
+- Frontend page consuming API data
+
+---
+
+## 🔮 Future Improvements
+
+- Add comprehensive automated tests for all endpoints
+- Add pagination, sorting, and filtering across list endpoints
+- Add authentication and role-based authorization
+- Add API documentation with OpenAPI specification
+- Add centralized logging and request tracing
+- Add rate limiting and security hardening middleware
+- Add CI pipeline for linting, tests, and deployment checks
+
+---
+
+## 📝 Notes
+
+- Frontend files are treated as finalized and unchanged
+- Backend logic aligns with frontend expectations and updated database structures
+- Focus on backend reliability, maintainability, and clean API design
+- Built to meet portfolio-level production standards
