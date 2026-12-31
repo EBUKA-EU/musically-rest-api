@@ -7,80 +7,42 @@ import { generateInsertStatement, generateUpdateStatement, generateDeleteStateme
 const router = express.Router();
 
 
-//End point to get a single track by ID
+// GET A SINGLE TRACK BY ID
 router.get('/:id', (req, res) => {
-    try {
+    const track = db.prepare('SELECT * FROM tracks WHERE TrackId = ?;').get(req.params.id);
 
-        const trackId = req.params.id
-        const statement = db.prepare(`SELECT * FROM tracks WHERE TrackId = ?;`);
-        const track = statement.get([trackId]);
-
-        
-        if(!track) {
-            res.status(404).send();
-        }
-
-        res.json(track);
-    } catch(err) {
-        console.log(err);
-        res.status(500).json({message: "Error: Try again later"});
+    if (!track) {
+        return res.status(404).send();
     }
+
+    res.json(track);
 });
 
 
 // CREATE NEW TRACK
 router.post('/', celebrate({ [Segments.BODY]: createTrackSchema }), (req, res) => {
-    try {
-        const { sql, values } = generateInsertStatement(req.body, "tracks");
-        const queryStatement = db.prepare(sql);
-        const result = queryStatement.run(values);
+    const { sql, values } = generateInsertStatement(req.body, 'tracks');
+    const result = db.prepare(sql).run(values);
 
-        res.status(201).json(result);
-
-    } catch (err) {
-        res.status(500).json({ message: "Error: Try again later" });
-        console.log(err);
-    }
+    res.status(201).json(result);
 });
 
 
 // UPDATE EXISTING TRACK
 router.patch('/:id', celebrate({ [Segments.BODY]: updateTrackSchema }), (req, res) => {
-    try {
-        const { sql, values } = generateUpdateStatement(req.body, "tracks", "TrackId", req.params.id);
-        const queryStatement = db.prepare(sql);
-        const { changes } = queryStatement.run(values);
+    const { sql, values } = generateUpdateStatement(req.body, 'tracks', 'TrackId', req.params.id);
+    const { changes } = db.prepare(sql).run(values);
 
-        if (!changes) {
-            return res.status(404).send();
-        }
-
-        res.status(204).json();
-
-    } catch (err) {
-        res.status(500).json({ message: "Error: Try again later" });
-        console.log(err);
-    }
+    res.status(changes ? 204 : 404).send();
 });
 
 
 // DELETE TRACK
 router.delete('/:id', (req, res) => {
-    try {
-        const { sql, values } = generateDeleteStatement("tracks", "TrackId", req.params.id);
-        const queryStatement = db.prepare(sql);
-        const result = queryStatement.run(values);
+    const { sql, values } = generateDeleteStatement('tracks', 'TrackId', req.params.id);
+    const { changes } = db.prepare(sql).run(values);
 
-        if (!result.changes) {
-            return res.status(404).send();
-        }
-
-        res.status(204).send();
-
-    } catch (err) {
-        res.status(500).json({ message: "Error: Try again later" });
-        console.log(err);
-    }
+    res.status(changes ? 204 : 404).send();
 });
 
 

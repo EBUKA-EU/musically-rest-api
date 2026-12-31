@@ -1,23 +1,28 @@
 {
-  "name": "finalassignment-phase3-ebuka-eu",
+  "name": "musically-rest-api",
   "version": "1.0.0",
-  "description": "<img width=\"200px\" src=\"https://w0244079.github.io/nscc/nscc-jpeg.jpg\">",
-  "main": "app.js",
+  "description": "REST API for managing a music catalog, built with Express 5, SQLite and Joi validation.",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test \"tests/**/*.test.js\""
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NSCC-ITC-Fall2025-INET5010-700-MCa/finalassignment-phase3-EBUKA-EU.git"
+    "url": "git+https://github.com/EBUKA-EU/musically-rest-api.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/NSCC-ITC-Fall2025-INET5010-700-MCa/finalassignment-phase3-EBUKA-EU/issues"
+    "url": "https://github.com/EBUKA-EU/musically-rest-api/issues"
   },
-  "homepage": "https://github.com/NSCC-ITC-Fall2025-INET5010-700-MCa/finalassignment-phase3-EBUKA-EU#readme",
+  "homepage": "https://github.com/EBUKA-EU/musically-rest-api#readme",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "better-sqlite3": "^12.5.0",
     "celebrate": "^15.0.3",

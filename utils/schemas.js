@@ -2,7 +2,7 @@ import { Joi } from "celebrate";
 
 //Schema for new artists
 const artistFields = {
-    Name: Joi.string().max(120)
+    Name: Joi.string().trim().max(120)
 }
 
 export const createArtistSchema = Joi.object({
@@ -19,8 +19,8 @@ export const updateArtistSchema = Joi.object({
 
 //Schema for new albums
 const albumFields = {
-    Title: Joi.string().max(120),
-    ArtistId: Joi.number().integer(),
+    Title: Joi.string().trim().max(120),
+    ArtistId: Joi.number().integer().positive(),
     AlbumArt: Joi.string().trim().max(255),
     ReleaseYear: Joi.number().integer()
 }
@@ -40,14 +40,14 @@ export const updateAlbumSchema = Joi.object({
 
 // Schema for new tracks
 const trackFields = {
-    Name: Joi.string().max(200),
-    AlbumId: Joi.number().integer(),
-    MediaTypeId: Joi.number().integer(),
-    GenreId: Joi.number().integer(),
+    Name: Joi.string().trim().max(200),
+    AlbumId: Joi.number().integer().positive(),
+    MediaTypeId: Joi.number().integer().positive(),
+    GenreId: Joi.number().integer().positive(),
     Composer: Joi.string().max(220),
-    Milliseconds: Joi.number().integer(),
-    Bytes: Joi.number().integer(),
-    UnitPrice: Joi.number().precision(2).max(10)
+    Milliseconds: Joi.number().integer().positive(),
+    Bytes: Joi.number().integer().min(0),
+    UnitPrice: Joi.number().precision(2).min(0).max(10)
 }
 
 export const createTrackSchema = Joi.object({

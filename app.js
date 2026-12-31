@@ -1,7 +1,10 @@
 // bring in the npm packages that will be used
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { db } from './utils/db.js';
 import { errors } from 'celebrate';
+import { uploadDir } from './utils/upload.js';
+import { apiNotFound, errorHandler } from './utils/errorHandler.js';
 
 //import routers
 import artistRouter from './routers/artist.js';
@@ -10,15 +13,14 @@ import trackRouter from './routers/tracks.js';
 import themeRouter from './routers/themes.js';
 
 
-const app = express();
+export const app = express();
 
-// add a middleware to to capture request
-// assign it to req.body
+// parse JSON and form request bodies into req.body
 app.use(express.json());
 app.use(express.urlencoded());
-// make our front end files the staticc content to be served by express
-app.use(express.static('_FrontendStarterFiles'));
-
+// serve the front end files as static content
+app.use(express.static(fileURLToPath(new URL('./_FrontendStarterFiles', import.meta.url))));
+app.use('/albumart', express.static(uploadDir));
 
 
 // Define my routers
@@ -30,20 +32,11 @@ app.use('/api/themes', themeRouter);
 
 //ENDPOINT TO ACCOMODATE SELECTION OF MEDIA TYPES
 app.get('/api/mediatypes', (req, res) => {
-    try {
-        const statement = db.prepare("SELECT * FROM media_types;")
-        const data = statement.all();
-        res.json(data);
-    } catch (err) {
-        console.log(err);
-        res.status(500).json({ message: "Error fetching media types" });
-    }
+    res.json(db.prepare('SELECT * FROM media_types;').all());
 });
 
 
-//return any validation errors
+// unknown API routes, then validation errors, then everything else
+app.use('/api', apiNotFound);
 app.use(errors({statusCode: 422}));
-
-
-//listen for connection and incoming requests
-app.listen('3000', () => console.log("Listening on port 3000"));
+app.use(errorHandler);
