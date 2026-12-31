@@ -1,9 +1,10 @@
+import { unlink } from 'node:fs/promises';
 import express from 'express';
 import { db } from '../utils/db.js';
 import { celebrate, Segments } from 'celebrate';
 import { updateAlbumSchema, createAlbumSchema } from '../utils/schemas.js';
 import { generateInsertStatement, generateUpdateStatement, generateDeleteStatement } from '../utils/sqlGenerator.js';
-import upload from '../utils/upload.js';
+import uploadAlbumArt from '../utils/upload.js';
 
 const router = express.Router();
 
@@ -116,29 +117,32 @@ router.delete('/:id', (req, res) => {
 
 
 // UPLOAD ALBUM ART
-router.post('/:id/albumart', upload.single("albumart"), (req, res) => {
+router.post('/:id/albumart', uploadAlbumArt, async (req, res) => {
+    let saved = false;
+
     try {
-        const filename = req.file.filename;
+        const { filename } = req.file;
+        const queryStatement = db.prepare("UPDATE albums SET AlbumArt = ? WHERE AlbumId = ?;");
+        const { changes } = queryStatement.run(filename, req.params.id);
 
-        const queryStatement = db.prepare(
-            "UPDATE albums SET AlbumArt = ? WHERE AlbumId = ?;"
-        );
-
-        const result = queryStatement.run(filename, req.params.id);
-
-        if (!result.changes) {
+        if (!changes) {
             return res.status(404).send();
         }
 
-        res.status(200).json({ AlbumArt: filename });
+        saved = true;
+        // the upload page reads "filename"; "AlbumArt" matches the database column
+        res.status(200).json({ AlbumArt: filename, filename });
 
     } catch (err) {
         res.status(500).json({ message: "Error: Try again later" });
         console.log(err);
+    } finally {
+        // don't leave files behind that no album refers to
+        if (!saved) {
+            await unlink(req.file.path).catch((err) => console.log(err));
+        }
     }
 });
-
-
 
 
 export default router;

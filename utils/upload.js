@@ -1,18 +1,49 @@
 import multer from "multer";
 import Randomstring from "randomstring";
 
-//configure malware to behave as needed
-const storage = multer.diskStorage({
-    destination: './_FrontendStarterFiles/albumart',
-    filename(req, file, callback) {
-        const filename = `${Randomstring.generate(10)}_${file.originalname}`;
-        callback(null, filename);
-    }
-});
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+
+// The extension comes from this list, never from the client's filename,
+// so an upload can only ever be served back as an image.
+const EXTENSIONS = {
+    'image/jpeg': '.jpg',
+    'image/png': '.png',
+    'image/gif': '.gif'
+};
+
+function uploadError(status, message) {
+    return Object.assign(new Error(message), { status });
+}
 
 const upload = multer({
-    storage: storage
-});
+    storage: multer.diskStorage({
+        destination: './_FrontendStarterFiles/albumart',
+        filename(req, file, callback) {
+            callback(null, `${Randomstring.generate(16)}${EXTENSIONS[file.mimetype]}`);
+        }
+    }),
+    limits: { fileSize: MAX_FILE_SIZE, files: 1 },
+    fileFilter(req, file, callback) {
+        if (Object.hasOwn(EXTENSIONS, file.mimetype)) {
+            return callback(null, true);
+        }
+        callback(uploadError(415, "Album art must be a JPEG, PNG or GIF image"));
+    }
+}).single("albumart");
 
 
-export default upload;
+// Accept a single image in the "albumart" field, reporting bad uploads as client errors
+export default function uploadAlbumArt(req, res, next) {
+    upload(req, res, (err) => {
+        if (err instanceof multer.MulterError) {
+            err.status = err.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+        }
+        if (err) {
+            return next(err);
+        }
+        if (!req.file) {
+            return next(uploadError(400, "No album art file was uploaded"));
+        }
+        next();
+    });
+}
