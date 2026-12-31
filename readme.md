@@ -1,168 +1,149 @@
-# 🎵 Musically REST API
+# Musically REST API
 
-A production-style REST API for managing music catalog data across **Artists**, **Albums**, **Tracks**, and **UI Themes**.
+A REST API for browsing and managing a music catalog of artists, albums and tracks. It is built with Express 5 and SQLite, and serves a small web interface that uses it.
 
-This project delivers full CRUD support, search capabilities, input validation, and modular route organization to support a complete frontend client experience.
+![The web interface showing AC/DC's albums and the tracks on Let There Be Rock](docs/screenshot.png)
 
----
+## About this project
 
-## 📌 Project Description
+This was the final project for INET 5010 at Nova Scotia Community College (NSCC). The task was to build the backend for a finished frontend and an updated database, working out the required endpoints from the frontend code.
 
-Musically REST API is a backend service built to power a music management application end-to-end.
+| My work | Provided by the course |
+|---|---|
+| The API: `app.js`, `server.js`, `routers/`, `utils/` | Web pages in `_FrontendStarterFiles/` |
+| The tests in `tests/` and the current CI workflow | The Chinook sample database in `database/` |
+| | The original grading tests, `.github/workflows/chinook_app.test.js` |
 
-It supports the full lifecycle of key music entities:
+After the course I revised the project to improve its error handling, upload safety, validation and tests.
 
-- Creating
-- Updating
-- Retrieving
-- Deleting
+## Features
 
-Artists, albums, and tracks are fully managed, while theme data is exposed for frontend personalization.
+- Create, read, update and delete artists, albums and tracks
+- Search artists by partial name, ignoring case
+- Upload album art (JPEG, PNG or GIF, up to 10 MB)
+- Validate every create and update request
+- Delete an artist's albums and tracks along with the artist
+- Explain rejected requests with a JSON error message
+- Switch between themes stored in the database
 
-The codebase is structured for maintainability with:
+## Tech stack
 
-- Clear route separation
-- Validation-driven request handling
-- Compatibility with an updated database schema (including album release years and themes table)
+- Node.js and Express 5
+- SQLite through better-sqlite3
+- Joi validation through celebrate
+- Multer for file uploads
+- Node's built-in test runner and GitHub Actions
 
----
+## Getting started
 
-## 🚀 Features
+You need Node.js 22 or newer. The database is included, so there is nothing else to set up.
 
-- Full CRUD operations for Artists, Albums, and Tracks
-- Artist search endpoint with case-insensitive partial matching
-- Database-aware cascade delete behavior
-- Validation schemas for create and update operations
-- Theme retrieval for frontend styling
-- Modular routing using Express Routers
-- Consistent error handling and API responses
-- Frontend-ready endpoint design
+```bash
+git clone https://github.com/EBUKA-EU/musically-rest-api.git
+cd musically-rest-api
+npm install
+npm start
+```
 
----
+Then open <http://localhost:3000>. Use `npm run dev` to restart the server whenever a file changes. The pages load Bootstrap from a CDN, so they need an internet connection.
 
-## 📊 API Capabilities Overview
+These optional environment variables change the defaults:
 
-### 🎤 Artist Operations
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `3000` | Port the server listens on |
+| `DB_PATH` | `database/chinook.sqlite` | SQLite database file |
+| `UPLOAD_DIR` | `_FrontendStarterFiles/albumart` | Where uploaded album art is stored |
 
-- Create new artists
-- Update existing artists
-- Delete artists
-- Search artists by name (case-insensitive, partial match)
+Changes you make in the app are saved to the included database. To go back to the original data, stop the server and run `git restore database/chinook.sqlite`.
 
-### 💿 Album Operations
+## API
 
-- Create new albums
-- Update existing albums (including release year support)
-- Delete albums
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/artists` | List all artists |
+| GET | `/api/artists/search/:term` | Search artists by name |
+| GET | `/api/artists/:id` | Get an artist |
+| GET | `/api/artists/:id/albums` | List an artist's albums |
+| POST | `/api/artists` | Create an artist |
+| PATCH | `/api/artists/:id` | Update an artist |
+| DELETE | `/api/artists/:id` | Delete an artist with their albums and tracks |
+| GET | `/api/albums/:id` | Get an album |
+| GET | `/api/albums/:id/tracks` | List an album's tracks |
+| POST | `/api/albums` | Create an album |
+| PATCH | `/api/albums/:id` | Update an album |
+| DELETE | `/api/albums/:id` | Delete an album with its tracks |
+| POST | `/api/albums/:id/albumart` | Upload album art in the `albumart` form field |
+| GET | `/api/tracks/:id` | Get a track |
+| POST | `/api/tracks` | Create a track |
+| PATCH | `/api/tracks/:id` | Update a track |
+| DELETE | `/api/tracks/:id` | Delete a track |
+| GET | `/api/mediatypes` | List media types |
+| GET | `/api/themes` | List themes |
 
-### 🎧 Track Operations
+Required fields when creating a record:
 
-- Create new tracks
-- Update existing tracks
-- Delete tracks
+- **Artist:** `Name`
+- **Album:** `Title`, `ArtistId`
+- **Track:** `Name`, `AlbumId`, `MediaTypeId`, `Milliseconds`
 
-### 🎨 Theme Operations
+### Example
 
-- Retrieve available themes for frontend selection
+Create an album:
 
----
+```http
+POST /api/albums
+Content-Type: application/json
 
-## ⚙️ How to Run
+{ "Title": "Powerage", "ArtistId": 1, "ReleaseYear": 1978 }
+```
 
-### 1. Clone the repository
+The response is `201 Created` with the new album's ID:
 
-    git clone <your-repo-url>
-    cd musically-api
+```json
+{ "changes": 1, "lastInsertRowid": 349 }
+```
 
-### 2. Install dependencies
+### Status codes
 
-    npm install
+| Code | Meaning |
+|---|---|
+| 200, 201, 204 | Success |
+| 400 | Malformed request, or no album art file |
+| 404 | The record (empty response body) or endpoint doesn't exist |
+| 413, 415 | The album art is too large, or isn't a supported image type |
+| 422 | A field is invalid, or refers to a record that doesn't exist |
 
-### 3. Configure environment variables
+## Tests
 
-Create a `.env` file in the project root:
+```bash
+npm test
+```
 
-    PORT=5000
-    DB_HOST=
-    DB_USER=
-    DB_PASSWORD=
-    DB_NAME=
+The tests send real HTTP requests to the app. Each test file uses its own temporary copy of the database, so running them never changes your data. GitHub Actions runs them on Node 22, 24 and 26.
 
-### 4. Ensure database is ready
+The original grading tests are kept for reference and aren't part of `npm test`, because they edit source files and their database while running.
 
-- artists
-- albums (with release_year column)
-- tracks
-- themes
+## Project structure
 
-### 5. Start the server
+```text
+app.js                  Express app: middleware, routes and error handling
+server.js               Starts the app
+routers/                Endpoints for artists, albums, tracks and themes
+utils/
+  db.js                 Database connection
+  schemas.js            Validation rules
+  sqlGenerator.js       Builds parameterized INSERT, UPDATE and DELETE statements
+  upload.js             Album art upload rules
+  errorHandler.js       JSON error responses
+tests/                  API tests
+database/               SQLite database and an unmodified copy
+_FrontendStarterFiles/  Web interface provided by the course
+```
 
-    npm run dev
+## Known limitations
 
-or
-
-    npm start
-
-### 6. Test endpoints
-
-Use tools such as:
-
-- Thunder Client
-- Postman
-- Browser DevTools (for frontend integration testing)
-
----
-
-## 🧰 Tech Stack
-
-- Node.js
-- Express.js
-- SQL Database (Chinook-style schema)
-- Validation library (e.g., Joi or Zod)
-- JavaScript
-
----
-
-## 🎯 Project Purpose
-
-This project began as an academic backend milestone and was completed, refined, and presented to portfolio standard.
-
-### Key Objectives
-
-- Demonstrate practical REST API architecture for real client integration
-- Showcase robust CRUD and validation patterns
-- Illustrate maintainable route refactoring and modular server structure
-- Prove readiness to work with evolving database requirements
-- Present clean, production-quality backend engineering
-
----
-
-### Suggested placeholders
-
-- Artist creation endpoint test
-- Album update with release year
-- Track deletion request
-- Artist search response example
-- Theme list response example
-- Frontend page consuming API data
-
----
-
-## 🔮 Future Improvements
-
-- Add comprehensive automated tests for all endpoints
-- Add pagination, sorting, and filtering across list endpoints
-- Add authentication and role-based authorization
-- Add API documentation with OpenAPI specification
-- Add centralized logging and request tracing
-- Add rate limiting and security hardening middleware
-- Add CI pipeline for linting, tests, and deployment checks
-
----
-
-## 📝 Notes
-
-- Frontend files are treated as finalized and unchanged
-- Backend logic aligns with frontend expectations and updated database structures
-- Focus on backend reliability, maintainability, and clean API design
-- Built to meet portfolio-level production standards
+- There is no authentication, so anyone who can reach the server can change data. It is meant to run locally.
+- `GET /api/artists` returns every artist at once. This is fine for the few hundred in the sample data, but a larger catalog would need pagination.
+- Upload checks use the file type the client reports, not the file's contents.
+- Replacing album art leaves the previous image file on disk.
