@@ -17,7 +17,6 @@ router.get('/:id', (req, res) => {
         return res.status(404).send();
     }
 
-    console.log(album);
     res.json(album);
 });
 
@@ -32,7 +31,6 @@ router.get('/:id/tracks', (req, res) => {
     }
 
     const albumTracks = db.prepare('SELECT * FROM tracks WHERE AlbumId = ?;').all(albumId);
-    console.log(albumTracks);
     res.json(albumTracks);
 });
 

@@ -26,7 +26,6 @@ router.get('/:id/albums', (req, res) => {
     }
 
     const artistAlbums = db.prepare('SELECT * FROM albums WHERE ArtistId = ?;').all(artistId);
-    console.log(artistAlbums);
     res.json(artistAlbums);
 });
 
@@ -34,7 +33,6 @@ router.get('/:id/albums', (req, res) => {
 // GET ALL ARTISTS
 router.get('/', (req, res) => {
     const data = db.prepare('SELECT * FROM artists;').all();
-    console.log(data);
     res.json(data);
 });
 
