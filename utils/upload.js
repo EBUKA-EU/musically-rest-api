@@ -1,5 +1,10 @@
+import { fileURLToPath } from "node:url";
 import multer from "multer";
 import Randomstring from "randomstring";
+
+// UPLOAD_DIR lets the tests write somewhere other than the frontend folder
+export const uploadDir = process.env.UPLOAD_DIR
+    || fileURLToPath(new URL('../_FrontendStarterFiles/albumart', import.meta.url));
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 
@@ -17,7 +22,7 @@ function uploadError(status, message) {
 
 const upload = multer({
     storage: multer.diskStorage({
-        destination: './_FrontendStarterFiles/albumart',
+        destination: uploadDir,
         filename(req, file, callback) {
             callback(null, `${Randomstring.generate(16)}${EXTENSIONS[file.mimetype]}`);
         }

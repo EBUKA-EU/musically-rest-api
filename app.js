@@ -1,7 +1,9 @@
 // bring in the npm packages that will be used
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { db } from './utils/db.js';
 import { errors } from 'celebrate';
+import { uploadDir } from './utils/upload.js';
 import { apiNotFound, errorHandler } from './utils/errorHandler.js';
 
 //import routers
@@ -11,13 +13,14 @@ import trackRouter from './routers/tracks.js';
 import themeRouter from './routers/themes.js';
 
 
-const app = express();
+export const app = express();
 
 // parse JSON and form request bodies into req.body
 app.use(express.json());
 app.use(express.urlencoded());
 // serve the front end files as static content
-app.use(express.static('_FrontendStarterFiles'));
+app.use(express.static(fileURLToPath(new URL('./_FrontendStarterFiles', import.meta.url))));
+app.use('/albumart', express.static(uploadDir));
 
 
 // Define my routers
@@ -37,7 +40,3 @@ app.get('/api/mediatypes', (req, res) => {
 app.use('/api', apiNotFound);
 app.use(errors({statusCode: 422}));
 app.use(errorHandler);
-
-
-//listen for connection and incoming requests
-app.listen('3000', () => console.log("Listening on port 3000"));
