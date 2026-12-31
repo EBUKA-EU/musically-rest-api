@@ -1,4 +1,5 @@
 node_modules
+.vscode
 report.md
 
 # album art uploaded while running the app (the sample images are already tracked)
