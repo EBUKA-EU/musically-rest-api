@@ -9,139 +9,82 @@ import uploadAlbumArt from '../utils/upload.js';
 const router = express.Router();
 
 
-// GET a single album by ID
+// GET A SINGLE ALBUM BY ID
 router.get('/:id', (req, res) => {
-    try {
+    const album = db.prepare('SELECT * FROM albums WHERE AlbumId = ?;').get(req.params.id);
 
-        const albumId = req.params.id;
-        const statement = db.prepare('SELECT * FROM albums WHERE AlbumId = ?;');
-        const album = statement.get([albumId]);
-
-        if(!album) {
-            return res.status(404).send();
-        }
-
-        res.status(200).json(album);
-        console.log(album);
-    } catch (err) {
-        console.log(err);
-        res.status(500).json({ message: "Error: Try again later" });
+    if (!album) {
+        return res.status(404).send();
     }
+
+    console.log(album);
+    res.json(album);
 });
-
-
 
 
 // GET TRACKS FOR SPECIFIC ALBUM
 router.get('/:id/tracks', (req, res) => {
-    try {
-        const albumId = req.params.id;
+    const albumId = req.params.id;
+    const album = db.prepare('SELECT * FROM albums WHERE AlbumId = ?;').get(albumId);
 
-        const queryStatement1 = db.prepare('SELECT * FROM albums WHERE AlbumId = ?;');
-        const album = queryStatement1.get(albumId);
-
-        if(album){
-            
-            const queryStatement2 = db.prepare('SELECT * FROM tracks WHERE AlbumId = ?;')
-            const albumTracks = queryStatement2.all([albumId]);
-
-            res.status(200).json(albumTracks);
-
-            console.log(albumTracks);
-
-        }else{
-            res.status(404).send()
-        }
-
-    } catch (err) {
-        res.status(500).json({ message: "Error: Try again later" });
-        console.log(err);
+    if (!album) {
+        return res.status(404).send();
     }
+
+    const albumTracks = db.prepare('SELECT * FROM tracks WHERE AlbumId = ?;').all(albumId);
+    console.log(albumTracks);
+    res.json(albumTracks);
 });
 
 
 // CREATE NEW ALBUM
 router.post('/', celebrate({ [Segments.BODY]: createAlbumSchema }), (req, res) => {
-    try {
-        const { sql, values } = generateInsertStatement(req.body, "albums");
-        const queryStatement = db.prepare(sql);
-        const result = queryStatement.run(values);
+    const { sql, values } = generateInsertStatement(req.body, 'albums');
+    const result = db.prepare(sql).run(values);
 
-        res.status(201).json(result);  
-
-    } catch (err) {
-        res.status(500).json({ message: "Error: Try again later" });
-        console.log(err);
-    }
+    res.status(201).json(result);
 });
 
 
 // UPDATE EXISTING ALBUM
 router.patch('/:id', celebrate({ [Segments.BODY]: updateAlbumSchema }), (req, res) => {
-    try {
-        const { sql, values } = generateUpdateStatement(req.body, "albums", "AlbumId", req.params.id);
-        const queryStatement = db.prepare(sql);
-        const { changes } = queryStatement.run(values);
+    const { sql, values } = generateUpdateStatement(req.body, 'albums', 'AlbumId', req.params.id);
+    const { changes } = db.prepare(sql).run(values);
 
-        if (!changes) {
-            return res.status(404).send();
-        }
-
-        res.status(204).json();
-
-    } catch (err) {
-        res.status(500).json({ message: "Error: Try again later" });
-        console.log(err);
-    }
+    res.status(changes ? 204 : 404).send();
 });
 
 
 // DELETE ALBUM
 router.delete('/:id', (req, res) => {
-    try {
-        const { sql, values } = generateDeleteStatement("albums", "AlbumId", req.params.id);
-        const queryStatement = db.prepare(sql);
-        const result = queryStatement.run(values);
+    const { sql, values } = generateDeleteStatement('albums', 'AlbumId', req.params.id);
+    const { changes } = db.prepare(sql).run(values);
 
-        if (!result.changes) {
-            return res.status(404).send();
-        }
-
-        res.status(204).send();
-
-    } catch (err) {
-        res.status(500).json({ message: "Error: Try again later" });
-        console.log(err);
-    }
+    res.status(changes ? 204 : 404).send();
 });
 
 
 // UPLOAD ALBUM ART
 router.post('/:id/albumart', uploadAlbumArt, async (req, res) => {
+    const { filename, path } = req.file;
     let saved = false;
 
     try {
-        const { filename } = req.file;
-        const queryStatement = db.prepare("UPDATE albums SET AlbumArt = ? WHERE AlbumId = ?;");
-        const { changes } = queryStatement.run(filename, req.params.id);
-
-        if (!changes) {
-            return res.status(404).send();
-        }
-
-        saved = true;
-        // the upload page reads "filename"; "AlbumArt" matches the database column
-        res.status(200).json({ AlbumArt: filename, filename });
-
-    } catch (err) {
-        res.status(500).json({ message: "Error: Try again later" });
-        console.log(err);
+        const { changes } = db.prepare('UPDATE albums SET AlbumArt = ? WHERE AlbumId = ?;').run(filename, req.params.id);
+        saved = changes > 0;
     } finally {
         // don't leave files behind that no album refers to
         if (!saved) {
-            await unlink(req.file.path).catch((err) => console.log(err));
+            await unlink(path).catch((err) => console.error(err));
         }
     }
+
+    if (!saved) {
+        return res.status(404).send();
+    }
+
+    // the upload page reads "filename"; "AlbumArt" matches the database column
+    res.json({ AlbumArt: filename, filename });
 });
 
 
