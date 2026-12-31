@@ -14,7 +14,7 @@ This was the final project for INET 5010 at Nova Scotia Community College (NSCC)
 | The tests in `tests/` and the current CI workflow | The Chinook sample database in `database/` |
 | | The original grading tests, `.github/workflows/chinook_app.test.js` |
 
-After the course I revised the project to improve its error handling, upload safety, validation and tests.
+After the course, I used Claude Code to audit the project and implement improvements to error handling, upload safety, validation and tests.
 
 ## Features
 
