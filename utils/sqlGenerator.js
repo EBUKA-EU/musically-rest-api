@@ -10,7 +10,6 @@ export function generateInsertStatement(requestBody, tableName) {
 
     const sql = `INSERT INTO ${tableName} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')});`
 
-
     return {
         sql,
         values
@@ -31,7 +30,6 @@ export function generateUpdateStatement(requestBody, tableName, primaryKeyColumn
     const sql = `UPDATE ${tableName} SET ${columns.map(column => `${column}=?`).join(', ')} WHERE ${primaryKeyColumn} = ?;`
     values.push(primaryKeyValue);
 
-
     return {
         sql,
         values
@@ -43,7 +41,6 @@ export function generateUpdateStatement(requestBody, tableName, primaryKeyColumn
 export function generateDeleteStatement(tableName, primaryKeyColumn, primaryKeyValue) {
     const values = [primaryKeyValue];
     const sql = `DELETE FROM ${tableName} WHERE ${primaryKeyColumn} = ?;`;
-
 
     return { sql, values };
 }
