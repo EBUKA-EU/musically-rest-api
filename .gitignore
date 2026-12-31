@@ -1,2 +1,5 @@
 node_modules
 report.md
+
+# album art uploaded while running the app (the sample images are already tracked)
+_FrontendStarterFiles/albumart/*
