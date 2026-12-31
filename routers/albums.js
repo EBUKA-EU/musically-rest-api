@@ -17,7 +17,7 @@ router.get('/:id', (req, res) => {
         const album = statement.get([albumId]);
 
         if(!album) {
-            res.status(404).send();
+            return res.status(404).send();
         }
 
         res.status(200).json(album);

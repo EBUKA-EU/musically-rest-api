@@ -91,7 +91,7 @@ router.get('/:id', (req, res) => {
         const artist = statement.get([artistId]);
 
         if(!artist) {
-            res.status(404).send();
+            return res.status(404).send();
         }
 
         res.status(200).json(artist);

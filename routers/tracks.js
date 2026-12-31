@@ -17,7 +17,7 @@ router.get('/:id', (req, res) => {
 
         
         if(!track) {
-            res.status(404).send();
+            return res.status(404).send();
         }
 
         res.json(track);
