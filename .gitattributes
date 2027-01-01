@@ -1,0 +1,2 @@
+# Course-supplied pages: leave them out of GitHub's language stats.
+_FrontendStarterFiles/** linguist-vendored
